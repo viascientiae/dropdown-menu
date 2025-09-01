@@ -18,3 +18,7 @@ dropDownMenuItems.forEach(item => {
 })
 
 navElement.appendChild(dropDownMenu);
+
+dropDownMenuBtn.addEventListener("click", function() {
+    dropDownMenu.style.display = dropDownMenu.style.display === "none" ? "block" : "none";
+})
