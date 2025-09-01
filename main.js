@@ -4,21 +4,26 @@ document.body.appendChild(headerElement);
 const navElement = document.createElement("nav");
 headerElement.appendChild(navElement);
 
-const dropDownMenuBtn = document.createElement("button");
-dropDownMenuBtn.textContent = "Dropdown Menu";
-navElement.appendChild(dropDownMenuBtn);
+function addDropDownMenu(parentElement, menuName, menuItems) {
+  const dropDownMenuBtn = document.createElement("button");
+  dropDownMenuBtn.textContent = menuName;
 
-const dropDownMenu = document.createElement("ul");
+  parentElement.appendChild(dropDownMenuBtn);
 
-const dropDownMenuItems = ["Option 1", "Option 2", "Option 3"];
-dropDownMenuItems.forEach(item => {
+  const dropDownMenu = document.createElement("ul");
+  dropDownMenu.style.display = "none";
+  dropDownMenu.style.listStyle = "none";
+  menuItems.forEach(item => {
     const listItem = document.createElement("li");
     listItem.textContent = item;
-    dropDownMenu.appendChild(listItem); 
-})
+    dropDownMenu.appendChild(listItem);
+  });
 
-navElement.appendChild(dropDownMenu);
+  parentElement.appendChild(dropDownMenu);
 
-dropDownMenuBtn.addEventListener("click", function() {
+  dropDownMenuBtn.addEventListener("click", function() {
     dropDownMenu.style.display = dropDownMenu.style.display === "none" ? "block" : "none";
-})
+  })
+}
+
+addDropDownMenu(navElement, "Dropdown Menu", ["Hey!", "Wassup!", "Bye!"]);
