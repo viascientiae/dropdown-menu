@@ -1,3 +1,5 @@
 const headerElement = document.createElement("header");
-headerElement.textContent = "Header";
 document.body.appendChild(headerElement);
+
+const navElement = document.createElement("nav");
+headerElement.appendChild(navElement);
